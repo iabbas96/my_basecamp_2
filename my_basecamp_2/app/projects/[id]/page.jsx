@@ -390,7 +390,7 @@ export default function ProjectDetailPage({ params }) {
           </div>
         )}
 
-        {/* ATTACHMENTS TAB */}
+        {/* The Attachment Tab */}
         {activeTab === "attachments" && (
           <div className="animate-in fade-in duration-300">
             <div className="flex items-center justify-between mb-6">
