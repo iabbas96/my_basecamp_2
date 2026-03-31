@@ -4,8 +4,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "MyBaseCamp2",
-  description: "Project management with attachments, threads and messages",
+  title: "My_BaseCamp_2",
+  description: "Follow up on My_BaseCamp_1 project by adding new features to the website such as attachments, threads and messages",
 };
 
 export default function RootLayout({ children }) {
