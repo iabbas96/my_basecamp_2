@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { UserPlus, AlertCircle } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -32,12 +34,24 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center text-indigo-600 mb-2">MyBaseCamp2</h1>
+        
+        <div className="flex justify-center mb-6 animate-pulse">
+          <Image 
+            src="/qwasar.png"
+            alt="Qwasar Logo"
+            width={100} 
+            height={100}
+            className="rounded-lg shadow-sm"
+          />
+        </div>
+
+        <h1 className="text-3xl font-bold text-center text-indigo-600 mb-2">My_Basecamp_2</h1>
         <p className="text-center text-gray-500 mb-8">Create your account</p>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg mb-6">
-            {error}
+          <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg mb-6">
+            <AlertCircle size={18} />
+            <span className="text-sm font-medium">{error}</span>
           </div>
         )}
 
@@ -50,7 +64,7 @@ export default function RegisterPage() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="John Doe"
+              placeholder="Abbas Ibrahim"
             />
           </div>
           <div>
@@ -61,7 +75,7 @@ export default function RegisterPage() {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="you@example.com"
+              placeholder="ibrahimabbas970@gmail.com"
             />
           </div>
           <div>
@@ -72,7 +86,7 @@ export default function RegisterPage() {
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="08012345678"
+              placeholder="08061607977"
             />
           </div>
           <div>
@@ -83,7 +97,7 @@ export default function RegisterPage() {
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="Min 8 characters"
+              placeholder="Minimum 8 characters"
             />
           </div>
           <div>
@@ -97,12 +111,21 @@ export default function RegisterPage() {
               <option value="Admin">Admin</option>
             </select>
           </div>
+
+          {/* Button with UserPlus Icon */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
+            className="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
           >
-            {loading ? "Creating account..." : "Create Account"}
+            {loading ? (
+              "Creating account..."
+            ) : (
+              <>
+                <UserPlus size={20} />
+                <span>Create Account</span>
+              </>
+            )}
           </button>
         </form>
 
