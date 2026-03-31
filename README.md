@@ -1,6 +1,6 @@
 # Welcome to My Basecamp 2
 
----
+## Live-url:https://my-basecamp-2-79q2.vercel.app/
 
 ## Task
 
@@ -154,11 +154,11 @@ npm run dev
 
 Below is the live link to the project where you can easily surf the project on the browser:
 
--> Live Link
+-> Live Link:https://my-basecamp-2-79q2.vercel.app/login
 
--> Live App:
+-> Live App:https://my-basecamp-2-79q2.vercel.app/
 
--> GitHub:
+-> GitHub:https://git.us.qwasar.io/my_basecamp_2_208955_wjteyg/my_basecamp_2.git
 
 # Deployment to Vercel
 
