@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, Edit2 } from "lucide-react";
 
 export default function ThreadDetailPage({ params }) {
   const router = useRouter();
@@ -121,22 +122,30 @@ export default function ThreadDetailPage({ params }) {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Navbar */}
-      <nav className="bg-white shadow-sm border-b">
+      <nav className="bg-white shadow-sm border-b sticky top-0 z-30">
         <div className="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <Link href={`/projects/${id}`} className="text-indigo-600 hover:underline text-sm">
-              ← Back to Project
+            <Link 
+              href={`/projects/${id}`} 
+              className="flex items-center gap-1.5 text-rose-600 hover:text-rose-800 text-sm font-semibold transition-colors"
+            >
+              <ArrowLeft size={16} />
+              Back to Project
             </Link>
-            <span className="text-gray-300">/</span>
-            <h1 className="text-lg font-bold text-gray-800 truncate max-w-[300px]">
+            
+            <span className="text-gray-300">|</span>
+            
+            <h1 className="text-lg font-bold text-green-600 truncate max-w-[300px]">
               {thread?.title}
             </h1>
           </div>
+
           {isProjectAdmin && (
             <button
               onClick={() => setShowEditThread(true)}
-              className="bg-indigo-50 text-indigo-600 px-4 py-2 rounded-lg text-sm hover:bg-indigo-100 transition"
+              className="flex items-center gap-2 bg-green-100 text-green-600 px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-200 transition-all border border-green-200"
             >
+              <Edit2 size={16} />
               Edit Thread
             </button>
           )}
@@ -144,16 +153,16 @@ export default function ThreadDetailPage({ params }) {
       </nav>
 
       <div className="max-w-4xl mx-auto px-4 py-6 flex-1 w-full">
-        {/* Thread Content */}
-        <div className="bg-white rounded-xl border p-6 mb-6">
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">{thread?.title}</h2>
-          <p className="text-gray-600">{thread?.content}</p>
-          <p className="text-xs text-gray-400 mt-3">
+        {/* The Thread Content */}
+        <div className="bg-green-100 rounded-xl border p-6 mb-6">
+          <h2 className="text-2xl font-bold text-green-600 mb-2">{thread?.title}</h2>
+          <p className="text-gray-800">{thread?.content}</p>
+          <p className="text-xs text-gray-800 mt-3">
             Started by {thread?.createdBy?.name} • {new Date(thread?.createdAt).toLocaleDateString()}
           </p>
         </div>
 
-        {/* Messages */}
+        {/*The thread Messages */}
         <h3 className="text-lg font-bold text-gray-800 mb-4">
           Messages ({messages.length})
         </h3>
@@ -173,13 +182,13 @@ export default function ThreadDetailPage({ params }) {
                   className={`flex ${isOwner ? "justify-end" : "justify-start"}`}
                 >
                   <div className={`max-w-[70%] ${isOwner ? "items-end" : "items-start"} flex flex-col`}>
-                    <p className="text-xs text-gray-400 mb-1 px-1">
+                    <p className="text-small text-gray-400 mb-1 px-1">
                       {msg.createdBy?.name}
                     </p>
                     <div className={`rounded-2xl px-5 py-3 ${
                       isOwner
-                        ? "bg-indigo-600 text-white rounded-tr-none"
-                        : "bg-white border text-gray-800 rounded-tl-none"
+                        ? "bg-green-600 text-white rounded-tr-none"
+                        : "bg-indigo-500  text-white rounded-tr-none"
                     }`}>
                       {editingMessage === msg._id ? (
                         <div>
@@ -213,14 +222,14 @@ export default function ThreadDetailPage({ params }) {
                         {isOwner && (
                           <button
                             onClick={() => { setEditingMessage(msg._id); setEditContent(msg.content); }}
-                            className="text-xs text-gray-400 hover:text-indigo-600"
+                            className="text-xs text-green-400 hover:text-green-500"
                           >
                             Edit
                           </button>
                         )}
                         <button
                           onClick={() => deleteMessage(msg._id)}
-                          className="text-xs text-gray-400 hover:text-red-600"
+                          className="text-xs text-red-400 hover:text-red-600"
                         >
                           Delete
                         </button>
@@ -234,7 +243,7 @@ export default function ThreadDetailPage({ params }) {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Message Input */}
+        {/* The Message Input */}
         <div className="bg-white rounded-xl border p-4 sticky bottom-4">
           <form onSubmit={sendMessage} className="flex gap-3">
             <input
@@ -242,12 +251,12 @@ export default function ThreadDetailPage({ params }) {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Type your message..."
-              className="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
             <button
               type="submit"
               disabled={sending || !content.trim()}
-              className="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 transition font-semibold disabled:opacity-50"
+              className="bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-500 transition font-semibold disabled:opacity-50"
             >
               {sending ? "..." : "Send"}
             </button>
@@ -259,7 +268,7 @@ export default function ThreadDetailPage({ params }) {
       {showEditThread && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
-            <h3 className="text-2xl font-bold text-gray-800 mb-6">Edit Thread</h3>
+            <h3 className="text-2xl font-bold text-green-500 mb-6">Edit Thread</h3>
             <form onSubmit={updateThread} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
@@ -285,13 +294,13 @@ export default function ThreadDetailPage({ params }) {
                 <button
                   type="button"
                   onClick={() => setShowEditThread(false)}
-                  className="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50"
+                  className="flex-1 bg-red-500  text-white py-3 rounded-lg hover:bg-red-500 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 font-semibold"
+                  className="flex-1 bg-green-500 text-white py-3 rounded-lg hover:bg-green-500 font-semibold"
                 >
                   Save Changes
                 </button>

@@ -11,7 +11,6 @@ import {
   Calendar, 
   Loader2, 
   LayoutGrid,
-  AlertCircle,
   X
 } from "lucide-react"; 
 
@@ -65,7 +64,7 @@ export default function ProjectsPage() {
   if (loading) return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
       <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-4" />
-      <p className="text-gray-500 font-medium animate-pulse">Loading my basecamp 2 Workspace...</p>
+      <p className="text-gray-500 font-medium animate-pulse">Loading my basecamp 2 ...</p>
     </div>
   );
 
@@ -107,7 +106,7 @@ export default function ProjectsPage() {
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 bg-indigo-600 text-white px-5 py-3 rounded-xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-200 font-semibold"
+            className="flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 transition shadow-lg shadow-green-200 font-semibold"
           >
             <Plus size={20} />
             New Project
@@ -181,14 +180,14 @@ export default function ProjectsPage() {
           <div className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md relative animate-in fade-in zoom-in duration-200">
             <button 
               onClick={() => setShowModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+              className="absolute top-4 right-4 text-red-400 hover:text-red-600"
             >
               <X size={24} />
             </button>
 
             <div className="flex items-center gap-3 mb-6">
               <div className="bg-indigo-100 p-2 rounded-xl">
-                <Plus className="text-indigo-600" size={24} />
+                <Plus className="text-green-600" size={24} />
               </div>
               <h3 className="text-2xl font-bold text-gray-800">New Project</h3>
             </div>
@@ -219,7 +218,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 bg-gray-100 text-gray-600 py-3.5 rounded-xl hover:bg-gray-200 transition font-bold"
+                  className="flex-1 bg-red-600 text-white  py-3.5 rounded-xl hover:bg-red-700 transition font-bold shadow-lg shadow-indigo-100"
                 >
                   Cancel
                 </button>
