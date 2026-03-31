@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { Tent } from "lucide-react";
 
 export default function Home() {
   const router = useRouter();
@@ -13,13 +14,15 @@ export default function Home() {
         else router.push("/login");
       })
       .catch(() => router.push("/login"));
-  }, []);
+  }, [router]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      <div className="text-center">
-        <p className="mb-4 text-4xl">🏕️</p>
-        <p className="text-gray-500">Loading MyBaseCamp2...</p>
+      <div className="flex flex-col items-center text-center">
+        <Tent className="w-12 h-12 mb-4 text-orange-600 animate-bounce" />        
+        <p className="text-gray-500 font-medium">
+          Loading My_BaseCamp_2...
+        </p>
       </div>
     </div>
   );
