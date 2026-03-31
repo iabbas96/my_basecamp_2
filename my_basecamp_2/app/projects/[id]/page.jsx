@@ -345,7 +345,7 @@ export default function ProjectDetailPage({ params }) {
             ) : (
               <div className="space-y-4">
                 {threads.map((thread) => (
-                  <div key={thread._id} className="group p-6 transition-all bg-white border border-gray-100 rounded-2xl hover:shadow-lg hover:border-indigo-200 transition-all duration-300">
+                  <div key={thread._id} className="group p-6 transition bg-white border border-gray-100 rounded-2xl hover:shadow-lg hover:border-indigo-200 transition duration-300">
                     <div className="flex items-start justify-between">
                       <Link
                         href={`/projects/${id}/threads/${thread._id}`}
