@@ -154,11 +154,18 @@ npm run dev
 
 Below is the live link to the project where you can easily surf the project on the browser:
 
--> Live Link:https://my-basecamp-2-79q2.vercel.app/login
+-> Live Link:https://my-basecamp-2-79q2.vercel.app/ 
+Note: ->Your setup two tabs on your browser
 
--> Live App:https://my-basecamp-2-79q2.vercel.app/
+To login as and admin
+To login as a normal user
+->in the tab you logged in as an admin, you can create a project or select an existing project then setup a thread and add an existing user, through the "add member" button via an existing user email address.
 
--> GitHub:https://git.us.qwasar.io/my_basecamp_2_208955_wjteyg/my_basecamp_2.git
+->in the other second tab , an existing user can access the project thread and then conversation begins.
+
+->which easily decribed in the screenshots folder, for easy use.
+
+
 
 # Deployment to Vercel
 
@@ -167,7 +174,9 @@ Below is the live link to the project where you can easily surf the project on t
 3. Import your GitHub repo
 4. Add environment variables in the vercel platform
 5. Deploy it
+-> Live App:https://my-basecamp-2-79q2.vercel.app/
 
+-> GitHub:https://git.us.qwasar.io/my_basecamp_2_208955_wjteyg/my_basecamp_2.git
 ---
 
 ### The Core Team
