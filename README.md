@@ -144,7 +144,7 @@ npm install
 
 # Setup environment variables
 cp .env.example .env.local
-# Edit .env.local with your values
+# Edit .env.local with your values accordingly
 
 # Start development server
 npm run dev
